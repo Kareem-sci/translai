@@ -1,6 +1,6 @@
 # Translai
 
-**A strict, no-fluff translation skill for Gemini / Antigravity agents.**
+**A strict, no-fluff translation skill for any AI agent that reads `SKILL.md` files**: Claude, Gemini, Antigravity, Codex, Cursor, and more.
 
 Paste text, pick a target language, get the translation. Nothing else: no answers, no comments, no "Here is your translation:".
 
@@ -66,39 +66,37 @@ La facture est payable sous 30 jours.
 
 ## Installation
 
-### Workspace (one project)
+Translai is a plain `SKILL.md` file, so it works with any AI agent that supports the skills format. Copy the `translai` folder into your agent's skills directory.
 
-Copy the skill folder into your project:
+| Agent | Project skills folder | Global skills folder |
+| :---- | :-------------------- | :------------------- |
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+| Antigravity / Gemini | `.agents/skills/` | `~/.gemini/config/skills/` |
+| Other agents | See your agent's docs for its skills folder | |
 
-```
-<your-project>/.agents/skills/translai/SKILL.md
-```
-
-### Global (all projects)
-
-Copy it into your global config:
-
-```
-~/.gemini/config/skills/translai/SKILL.md
-```
+The final layout should be `<skills-folder>/translai/SKILL.md`.
 
 ### Quick install
 
-macOS / Linux:
+macOS / Linux (replace `SKILLS_DIR` with your agent's folder):
 
 ```bash
 git clone https://github.com/Kareem-sci/translai.git
-mkdir -p ~/.gemini/config/skills
-cp -r translai/.agents/skills/translai ~/.gemini/config/skills/
+SKILLS_DIR=~/.claude/skills
+mkdir -p "$SKILLS_DIR"
+cp -r translai/.agents/skills/translai "$SKILLS_DIR/"
 ```
 
 Windows (PowerShell):
 
 ```powershell
 git clone https://github.com/Kareem-sci/translai.git
-New-Item -ItemType Directory -Force "$HOME\.gemini\config\skills" | Out-Null
-Copy-Item -Recurse translai\.agents\skills\translai "$HOME\.gemini\config\skills\"
+$SkillsDir = "$HOME\.claude\skills"
+New-Item -ItemType Directory -Force $SkillsDir | Out-Null
+Copy-Item -Recurse translai\.agents\skills\translai $SkillsDir
 ```
+
+No `SKILL.md` support? Paste the contents of `SKILL.md` into your AI's system prompt or custom instructions.
 
 The agent finds the skill automatically and uses it whenever you ask for a translation.
 
